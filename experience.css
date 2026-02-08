@@ -1,0 +1,365 @@
+/* ========================================
+   BODY AWARENESS EXPERIENCE — STYLES
+   ======================================== */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #ebebeb;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* --- Screens --- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease, visibility 0s 1.2s;
+  z-index: 1;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.2s ease, visibility 0s 0s;
+  z-index: 10;
+}
+
+.content {
+  max-width: 540px;
+  width: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* --- Ambient background glow --- */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 155, 60, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Typography --- */
+.editorial {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.editorial.large {
+  font-size: 2.25rem;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.no-italic {
+  font-style: normal;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.accent {
+  color: #c89b3c;
+}
+
+.body-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: #808080;
+  max-width: 380px;
+  margin-top: 1.5rem;
+}
+
+.overline {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #808080;
+  opacity: 0.4;
+  margin-bottom: 3rem;
+}
+
+.whisper {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: #808080;
+  letter-spacing: 0.08em;
+  margin-top: 5rem;
+  opacity: 0.3;
+  line-height: 1.8;
+}
+
+.no-option {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  color: #666;
+  margin-top: 1.5rem;
+  font-style: italic;
+  opacity: 0;
+}
+
+/* --- Buttons --- */
+.continue-btn {
+  background: none;
+  border: none;
+  color: #808080;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+  margin-top: 4rem;
+  transition: color 0.7s, border-color 0.7s;
+  opacity: 0;
+}
+
+.continue-btn:hover {
+  color: #c89b3c;
+  border-bottom-color: #c89b3c;
+}
+
+/* --- Choices --- */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 4rem;
+}
+
+.choice-btn {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: transparent;
+  border: 1px solid #262626;
+  color: #ebebeb;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.5s, border-color 0.5s;
+  opacity: 0;
+}
+
+.choice-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(200, 155, 60, 0.3);
+}
+
+/* --- Pulse Dot --- */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(200, 155, 60, 0.4);
+  margin-top: 5rem;
+  animation: slowPulse 4s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes slowPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* --- Mannequin --- */
+.mannequin-container {
+  position: relative;
+  width: 260px;
+  margin: 0 auto 2rem;
+}
+
+.spotlight {
+  position: absolute;
+  inset: -2rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.mannequin-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter: grayscale(100%) contrast(1.2);
+}
+
+.overlay-words {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.overlay-word {
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: rgba(180, 60, 60, 0.75);
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  user-select: none;
+}
+
+/* --- Pledge --- */
+.pledge-area {
+  margin-top: 5rem;
+  opacity: 0;
+}
+
+.pledge-btn {
+  background: transparent;
+  border: 1px solid #262626;
+  color: #ebebeb;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  transition: all 0.7s;
+}
+
+.pledge-btn:hover {
+  background: #c89b3c;
+  color: #0a0a0a;
+  border-color: #c89b3c;
+}
+
+.pledge-done {
+  margin-top: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pledge-done .whisper {
+  margin-top: 0;
+  opacity: 1;
+}
+
+.pledge-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c89b3c;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 2s ease forwards;
+}
+
+/* Delays */
+.delay-1     { animation-delay: 1s; }
+.delay-1-5   { animation-delay: 1.5s; }
+.delay-1-8   { animation-delay: 1.8s; }
+.delay-2     { animation-delay: 2s; }
+.delay-2-5   { animation-delay: 2.5s; }
+.delay-3     { animation-delay: 3s; }
+.delay-4     { animation-delay: 4s; }
+.delay-5     { animation-delay: 5s; }
+.delay-6     { animation-delay: 6s; }
+.delay-7     { animation-delay: 7s; }
+.delay-8     { animation-delay: 8s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pause animations on inactive screens */
+.screen:not(.active) * {
+  animation-play-state: paused !important;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (min-width: 640px) {
+  .editorial {
+    font-size: 2rem;
+  }
+  .editorial.large {
+    font-size: 2.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .editorial {
+    font-size: 2.5rem;
+  }
+  .editorial.large {
+    font-size: 3rem;
+  }
+  .mannequin-container {
+    width: 320px;
+  }
+  .overlay-word {
+    font-size: 1rem;
+  }
+}

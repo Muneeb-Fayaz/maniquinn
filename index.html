@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Body Awareness Experience</title>
+  <meta name="description" content="A body shaming awareness experience. Scan. Reflect. Change." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="experience.css" />
+</head>
+<body>
+
+  <section id="screen-judgment" class="screen active">
+    <div class="content">
+      <p class="editorial italic fade-up" id="judgment-text">
+        "You judged in 3 seconds.<br />
+        <span class="bold no-italic">This body lives with it forever.</span>"
+      </p>
+      <button class="continue-btn fade-in delay-3" id="btn-to-question">👉 Continue</button>
+    </div>
+  </section>
+
+  <section id="screen-question" class="screen">
+    <div class="content">
+      <p class="editorial fade-in" id="question-text">
+        Have you ever laughed at someone's body?
+      </p>
+      <div class="choices">
+        <button class="choice-btn fade-in delay-1-5" data-next="hook">Yes</button>
+        <button class="choice-btn fade-in delay-1-8" data-next="hook">I didn't notice, but maybe</button>
+        <p class="no-option fade-in delay-2-5">There is no "No" option.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-hook" class="screen">
+    <div class="content">
+      <p class="editorial fade-in">Scan again after 10 minutes</p>
+      <p class="editorial accent italic fade-in delay-1">to see what your silence adds.</p>
+      <div class="pulse-dot fade-in delay-3"></div>
+    </div>
+  </section>
+
+  <section id="screen-story" class="screen">
+    <div class="content">
+      <span class="overline fade-in">You came back.</span>
+      <blockquote class="editorial fade-up delay-1">
+        "A 16-year-old stopped going to school because of one nickname."
+      </blockquote>
+      <p class="editorial accent italic fade-in delay-4">One word. One laugh. One look.</p>
+      <p class="body-text fade-in delay-6">
+        She changed her route to avoid hallways. She ate lunch alone in the bathroom.
+        She told her mother she was sick every morning for three months.
+      </p>
+      <button class="continue-btn fade-in delay-8" id="btn-to-aftermath">Continue</button>
+    </div>
+  </section>
+
+  <section id="screen-aftermath" class="screen">
+    <div class="content">
+      <p class="editorial large fade-in">That nickname</p>
+      <p class="editorial large accent fade-in delay-2">felt small to you.</p>
+      <p class="whisper fade-in delay-5">Come back one more time.</p>
+    </div>
+  </section>
+
+  <section id="screen-mirror" class="screen">
+    <div class="content">
+      <p class="editorial italic fade-up">
+        "What if this body<br />
+        <span class="bold no-italic accent">was yours?</span>"
+      </p>
+      <button class="continue-btn fade-in delay-3" id="btn-to-mannequin">Look</button>
+    </div>
+  </section>
+
+  <section id="screen-mannequin" class="screen">
+    <div class="content">
+      <div class="mannequin-container">
+        <div class="spotlight"></div>
+        <img src="https://images.unsplash.com/photo-1529720317453-c8da503f2051?w=400&q=80" alt="Mannequin figure" class="mannequin-img" id="mannequin-img" />
+
+        <div id="overlay-words" class="overlay-words"></div>
+      </div>
+      <button class="continue-btn fade-in delay-7" id="btn-to-final">Continue</button>
+    </div>
+  </section>
+
+  <section id="screen-final" class="screen">
+    <div class="content">
+      <p class="editorial fade-up">
+        Body shaming survives<br />
+        because good people<br />
+        <span class="bold accent">stay quiet.</span>
+      </p>
+      <div class="pledge-area fade-in delay-3" id="pledge-area">
+        <button class="pledge-btn" id="btn-pledge">I will stop laughing.</button>
+      </div>
+      <div class="pledge-done hidden" id="pledge-done">
+        <div class="pledge-dot"></div>
+        <p class="whisper">
+          No share button. No social media.<br />
+          Just you and this moment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <div id="user-counter-display" class="user-counter-display">
+    <span class="counter-label">Visitors:</span>
+    <span class="counter-value" id="counter-value">0</span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getDatabase, ref, onValue, increment, update } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+   
+    const firebaseConfig = {
+      apiKey: "AIzaSyDvK6UkFRtB_example",
+      authDomain: "your-project.firebaseapp.com",
+      databaseURL: "https://your-project.firebaseio.com",
+      projectId: "your-project",
+      storageBucket: "your-project.appspot.com",
+      messagingSenderId: "123456789",
+      appId: "1:123456789:web:abc123"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+ 
+    window.firebaseDB = {
+      db: db,
+      ref: ref,
+      onValue: onValue,
+      increment: increment,
+      update: update
+    };
+
+
+    window.firebaseReady = true;
+  </script>
+
+  <script src="experience.js"></script>
+</body>
+</html>
